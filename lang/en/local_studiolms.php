@@ -79,6 +79,7 @@ $string['courseplantitle'] = 'Course plan';
 $string['duration_minutes'] = '{$a} min';
 $string['duration_minutes_seconds'] = '{$a->minutes} min {$a->seconds} s';
 $string['duration_seconds'] = '{$a} s';
+$string['error_aipolicy'] = 'You have not accepted this site\'s AI usage policy yet. Reload the page and accept it to use the AI features.';
 $string['error_noactivities'] = 'The list of activities is empty or is not valid.';
 $string['error_nosections'] = 'The outline has no section with a title, so nothing would be created. Add a section, or give each one a title, and try again.';
 $string['error_outline_generation'] = 'The outline could not be generated. Please try again.';

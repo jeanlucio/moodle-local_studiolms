@@ -151,9 +151,11 @@ class ai_resolver {
      * @param \context|null $context Where the text is for. When core_ai is the source, the course's own switch for
      *                               AI tools is respected there; null stands for the whole site.
      * @return string The generated content as returned by the provider.
-     * @throws \moodle_exception When no AI provider is available.
+     * @throws \moodle_exception When the user has not accepted the AI usage policy, or no AI provider is available.
      */
     public static function generate_text(string $systemprompt, string $userprompt, ?\context $context = null): string {
+        global $USER;
+
         // The switch of the course holds for every source, the AI Hub and the test provider included.
         if ($context !== null) {
             self::require_enabled_in_context($context);
@@ -174,6 +176,12 @@ class ai_resolver {
             if ($canned !== false && $canned !== '') {
                 return (string) $canned;
             }
+        }
+
+        // The policy covers every source, and the dialogue of the page alone would not stop a direct call to a web
+        // service. A scheduled task has no user to ask: the teacher who started it was asked then.
+        if (!empty($USER->id) && !self::policy_agreed((int) $USER->id)) {
+            throw new \moodle_exception('error_aipolicy', 'local_studiolms');
         }
 
         // Primary: the AI Hub resolves personal → site BYOK keys. On a successful

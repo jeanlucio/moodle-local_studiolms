@@ -308,6 +308,7 @@ final class ai_resolver_test extends \advanced_testcase {
         $course = $this->getDataGenerator()->create_course();
         $context = \context_course::instance($course->id);
         $this->setAdminUser();
+        \core_ai\manager::user_policy_accepted((int) $GLOBALS['USER']->id, \context_system::instance()->id);
 
         $this->assertTrue(ai_resolver::is_available());
         $this->assertSame('core text', ai_resolver::generate_text('the system', 'the user', $context));
@@ -352,6 +353,7 @@ final class ai_resolver_test extends \advanced_testcase {
         $this->fake_core_ai(false, 'core text', false);
         $course = $this->getDataGenerator()->create_course();
         $this->setAdminUser();
+        \core_ai\manager::user_policy_accepted((int) $GLOBALS['USER']->id, \context_system::instance()->id);
 
         $this->assertSame('core text', ai_resolver::generate_text('s', 'u', \context_course::instance($course->id)));
     }
@@ -365,6 +367,7 @@ final class ai_resolver_test extends \advanced_testcase {
         }
         $this->fake_core_ai(true, null);
         $this->setAdminUser();
+        \core_ai\manager::user_policy_accepted((int) $GLOBALS['USER']->id, \context_system::instance()->id);
 
         try {
             ai_resolver::generate_text('system', 'user');
@@ -455,5 +458,37 @@ final class ai_resolver_test extends \advanced_testcase {
         \core_ai\manager::user_policy_accepted((int) $user->id, \context_system::instance()->id);
 
         $this->assertTrue(ai_resolver::policy_agreed((int) $user->id));
+    }
+
+    /**
+     * Nothing is sent to an AI source for a user who has not accepted the policy, and the request goes on once
+     * they have.
+     *
+     * Regression test: only the page asked for the policy, so a direct call to a web service reached the provider.
+     *
+     * @return void
+     */
+    public function test_generate_text_refuses_a_user_who_has_not_accepted_the_policy(): void {
+        if (!method_exists(\core_ai\manager::class, 'get_user_policy_status')) {
+            $this->markTestSkipped('This Moodle has no AI usage policy.');
+        }
+        $user = $this->getDataGenerator()->create_user();
+        $this->setUser($user);
+
+        try {
+            ai_resolver::generate_text('system', 'user');
+            $this->fail('A user who has not accepted the policy must be refused.');
+        } catch (\moodle_exception $e) {
+            $this->assertSame('error_aipolicy', $e->errorcode);
+        }
+
+        \core_ai\manager::user_policy_accepted((int) $user->id, \context_system::instance()->id);
+
+        try {
+            ai_resolver::generate_text('system', 'user');
+            $this->fail('No AI source is configured here, so the request must end there.');
+        } catch (\moodle_exception $e) {
+            $this->assertSame('noaiprovider', $e->errorcode);
+        }
     }
 }

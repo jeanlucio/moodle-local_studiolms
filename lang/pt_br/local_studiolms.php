@@ -79,6 +79,7 @@ $string['courseplantitle'] = 'Plano de Disciplina';
 $string['duration_minutes'] = '{$a} min';
 $string['duration_minutes_seconds'] = '{$a->minutes} min {$a->seconds} s';
 $string['duration_seconds'] = '{$a} s';
+$string['error_aipolicy'] = 'Você ainda não aceitou a política de uso de IA deste site. Recarregue a página e aceite-a para usar os recursos de IA.';
 $string['error_noactivities'] = 'A lista de atividades está vazia ou não é válida.';
 $string['error_nosections'] = 'O esboço não tem nenhuma seção com título, então nada seria criado. Adicione uma seção, ou dê um título a cada uma, e tente de novo.';
 $string['error_outline_generation'] = 'Não foi possível gerar o outline. Tente novamente.';
