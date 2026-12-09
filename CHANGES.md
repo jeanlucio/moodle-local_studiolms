@@ -4,6 +4,20 @@ All notable changes to this plugin are documented here.
 
 ---
 
+## [v1.1.0] — 2026-12-09
+
+### Added
+- A notice next to the theme and reference material fields of the course, section and activity generation
+  says that what the teacher types is sent to the site's AI provider and asks not to include personal data
+  of students. The restyle notice asks the same for the text of the page or label.
+- A setting for how many days the generation history is kept (365 by default; 0 keeps everything), applied
+  by a scheduled task to the wizard drafts, the progress of each generation and the generation log.
+
+### Changed
+- The reference material pasted in the course wizard is no longer kept once the course is built.
+- The server refuses an AI request from a teacher who has not accepted the site's AI usage policy, so
+  calling a web service directly cannot skip the dialogue.
+
 ## [v1.0.1] — 2026-11-21
 
 ### Fixed
