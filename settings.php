@@ -33,4 +33,12 @@ if ($hassiteconfig) {
         get_string('aiheading', 'local_studiolms'),
         get_string('aikeys_info', 'local_studiolms')
     ));
+
+    $settings->add(new admin_setting_configtext(
+        'local_studiolms/retentiondays',
+        get_string('retentiondays', 'local_studiolms'),
+        get_string('retentiondays_desc', 'local_studiolms'),
+        365,
+        PARAM_INT
+    ));
 }

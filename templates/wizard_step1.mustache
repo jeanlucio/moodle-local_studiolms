@@ -60,7 +60,7 @@
             <label class="form-label" for="studiolms-theme">
                 {{#str}}briefing_theme, local_studiolms{{/str}} <span class="text-danger">*</span>
             </label>
-            <input type="text" class="form-control" id="studiolms-theme" name="theme" required
+            <input type="text" class="form-control" id="studiolms-theme" aria-describedby="studiolms-ai-notice" name="theme" required
                 placeholder="{{#str}}briefing_theme_placeholder, local_studiolms{{/str}}">
         </div>
 
@@ -68,8 +68,11 @@
             <label class="form-label" for="studiolms-reference">
                 {{#str}}briefing_reference, local_studiolms{{/str}}
             </label>
-            <textarea class="form-control" id="studiolms-reference" name="reference" rows="4"
+            <textarea class="form-control" id="studiolms-reference" aria-describedby="studiolms-ai-notice" name="reference" rows="4"
                 placeholder="{{#str}}briefing_reference_placeholder, local_studiolms{{/str}}"></textarea>
+            <p class="alert alert-info py-1 px-2 small mt-2 mb-0" role="note" id="studiolms-ai-notice">
+                {{#str}}ai_privacy_notice, local_studiolms{{/str}}
+            </p>
         </div>
 
         <div class="row">

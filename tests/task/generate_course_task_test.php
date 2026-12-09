@@ -676,4 +676,57 @@ final class generate_course_task_test extends \advanced_testcase {
             $this->assertStringContainsString('Course title: Biology', $prompt);
         }
     }
+
+    /**
+     * Once the course is built, the pasted reference material is no longer kept in the draft; the rest of the
+     * briefing stays.
+     *
+     * @return void
+     */
+    public function test_a_completed_run_drops_the_pasted_reference(): void {
+        global $DB, $USER;
+        $this->setAdminUser();
+
+        [, $progressid] = $this->seed((int) $USER->id, [
+            'objectives' => [],
+            'sections' => [['title' => 'Basics', 'activities' => [['type' => 'label', 'title' => 'Intro']]]],
+        ]);
+        $outlineid = $this->progress($progressid)->outlineid;
+        $DB->set_field('local_studiolms_outline', 'briefingjson', json_encode([
+            'theme' => 'Programming', 'reference' => 'Class list: Ana, Bruno', 'mode' => 'standard', 'bloom' => 'general',
+        ]), ['id' => $outlineid]);
+
+        $this->run_task($progressid);
+
+        $this->assertSame('completed', $this->progress($progressid)->status);
+        $briefing = json_decode($DB->get_field('local_studiolms_outline', 'briefingjson', ['id' => $outlineid]), true);
+        $this->assertArrayNotHasKey('reference', $briefing);
+        $this->assertSame('Programming', $briefing['theme']);
+    }
+
+    /**
+     * A failed run keeps the reference, since the teacher can start the generation again from the same outline.
+     *
+     * @return void
+     */
+    public function test_a_failed_run_keeps_the_pasted_reference(): void {
+        global $DB, $USER;
+        $this->setAdminUser();
+        $this->universal_ai();
+
+        [, $progressid] = $this->seed((int) $USER->id, [
+            'objectives' => [],
+            'sections' => [['title' => 'Broken', 'activities' => ['not an activity']]],
+        ]);
+        $outlineid = $this->progress($progressid)->outlineid;
+        $DB->set_field('local_studiolms_outline', 'briefingjson', json_encode([
+            'theme' => 'Programming', 'reference' => 'Syllabus notes', 'mode' => 'standard', 'bloom' => 'general',
+        ]), ['id' => $outlineid]);
+
+        $this->run_task($progressid);
+
+        $this->assertSame('failed', $this->progress($progressid)->status);
+        $briefing = json_decode($DB->get_field('local_studiolms_outline', 'briefingjson', ['id' => $outlineid]), true);
+        $this->assertSame('Syllabus notes', $briefing['reference']);
+    }
 }

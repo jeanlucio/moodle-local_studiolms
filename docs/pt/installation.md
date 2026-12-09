@@ -11,4 +11,4 @@
 
 Criar conteúdo também exige as capacidades do próprio Moodle para isso (`moodle/course:manageactivities` e `mod/<tipo>:addinstance` para cada tipo), e estilizar exige as capacidades de backup e restauração da atividade. O StudioLMS nunca concede mais do que o Moodle concederia.
 
-A página de configurações (**Administração do site > Plugins > Plugins locais > StudioLMS**) só explica de onde vem a IA. Não há chave para informar.
+A página de configurações (**Administração do site > Plugins > Plugins locais > StudioLMS**) explica de onde vem a IA e define por quantos dias o histórico de geração fica guardado (365 por padrão; 0 guarda tudo). Não há chave para informar.

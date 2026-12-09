@@ -38,8 +38,8 @@ final class settings_test extends \advanced_testcase {
     }
 
     /**
-     * An administrator gets the settings page, with the heading that explains where the AI comes from, and nobody
-     * else does.
+     * An administrator gets the settings page, with the heading that explains where the AI comes from and the
+     * retention period of the generation history, and nobody else does.
      *
      * @return void
      */
@@ -57,7 +57,9 @@ final class settings_test extends \advanced_testcase {
         $page = $ADMIN->locate('local_studiolms');
         $this->assertInstanceOf(\admin_settingpage::class, $page);
         $this->assertSame(get_string('pluginname', 'local_studiolms'), $page->visiblename);
-        $this->assertCount(1, (array) $page->settings);
+        $this->assertCount(2, (array) $page->settings);
+        $retention = $page->settings->local_studiolmsretentiondays;
+        $this->assertSame('365', (string) $retention->get_defaultsetting(), 'the history is kept for a year by default');
 
         $ADMIN = $this->empty_admin_tree();
         $hassiteconfig = false;

@@ -77,7 +77,7 @@
                     {{#str}}briefing_theme, local_studiolms{{/str}}
                     <span class="text-danger" aria-hidden="true">*</span>
                 </label>
-                <input type="text" class="form-control" id="section-theme" name="theme" required
+                <input type="text" class="form-control" id="section-theme" aria-describedby="section-ai-notice" name="theme" required
                     placeholder="{{#str}}briefing_theme_placeholder, local_studiolms{{/str}}">
             </div>
 
@@ -85,8 +85,11 @@
                 <label class="form-label" for="section-reference">
                     {{#str}}briefing_reference, local_studiolms{{/str}}
                 </label>
-                <textarea class="form-control" id="section-reference" name="reference" rows="4"
+                <textarea class="form-control" id="section-reference" aria-describedby="section-ai-notice" name="reference" rows="4"
                     placeholder="{{#str}}briefing_reference_placeholder, local_studiolms{{/str}}"></textarea>
+                <p class="alert alert-info py-1 px-2 small mt-2 mb-0" role="note" id="section-ai-notice">
+                    {{#str}}ai_privacy_notice, local_studiolms{{/str}}
+                </p>
             </div>
 
             <div class="d-flex justify-content-start">

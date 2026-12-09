@@ -79,7 +79,7 @@
             <label class="form-label" for="activity-theme">
                 {{#str}}activity_theme, local_studiolms{{/str}}
             </label>
-            <input type="text" class="form-control" id="activity-theme" name="theme"
+            <input type="text" class="form-control" id="activity-theme" aria-describedby="activity-ai-notice" name="theme"
                 placeholder="{{#str}}briefing_theme_placeholder, local_studiolms{{/str}}">
         </div>
 
@@ -87,8 +87,11 @@
             <label class="form-label" for="activity-reference">
                 {{#str}}briefing_reference, local_studiolms{{/str}}
             </label>
-            <textarea class="form-control" id="activity-reference" name="reference" rows="3"
+            <textarea class="form-control" id="activity-reference" aria-describedby="activity-ai-notice" name="reference" rows="3"
                 placeholder="{{#str}}briefing_reference_placeholder, local_studiolms{{/str}}"></textarea>
+            <p class="alert alert-info py-1 px-2 small mt-2 mb-0" role="note" id="activity-ai-notice">
+                {{#str}}ai_privacy_notice, local_studiolms{{/str}}
+            </p>
         </div>
 
         <div class="alert alert-success d-none" role="status" data-region="result">

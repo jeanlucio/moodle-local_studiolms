@@ -39,7 +39,7 @@ An AI source is needed to generate anything: the [AI Hub](https://github.com/jea
 
 ### 🔎 Third-party service disclosure
 
-StudioLMS generates content with AI, and relies entirely on the AI the site already provides: it ships **no API key and has no key screen**. The teacher's theme, any pasted reference material and, when restyling, the text of the page or label are sent to the provider the site resolved (the AI Hub or Moodle's `core_ai`), under that provider's own terms and privacy policy. Nothing is sent unless a generation or a restyle is started, and a course that has the AI tools turned off is never sent. StudioLMS does not store raw AI answers; it stores what the teacher typed in the wizard (theme and pasted material) in its own tables, exported and erased by the Privacy API. **Do not paste personal data into the reference field.**
+StudioLMS generates content with AI, and relies entirely on the AI the site already provides: it ships **no API key and has no key screen**. The teacher's theme, any pasted reference material and, when restyling, the text of the page or label are sent to the provider the site resolved (the AI Hub or Moodle's `core_ai`), under that provider's own terms and privacy policy. Nothing is sent unless a generation or a restyle is started, and a course that has the AI tools turned off is never sent. StudioLMS does not store raw AI answers; it stores what the teacher typed in the wizard (the theme, and the pasted material until the course is built) in its own tables, deleted after 365 days by default and exported and erased by the Privacy API. **Do not paste personal data into the reference field.**
 
 ---
 
@@ -67,7 +67,7 @@ O **StudioLMS** (`local_studiolms`) é um construtor de cursos guiado por IA par
 
 ### 🔎 Divulgação de serviço de terceiros
 
-O StudioLMS gera conteúdo com IA e depende inteiramente da IA que o site já oferece: ele **não traz chave de API nem tem tela de chave**. O tema do professor, o material de referência colado e, na estilização, o texto da página ou rótulo são enviados ao provedor que o site resolveu (o Hub de IA ou o `core_ai` do Moodle), sob os termos e a política de privacidade desse provedor. Nada é enviado a menos que uma geração ou estilização seja iniciada, e um curso com as ferramentas de IA desligadas nunca é enviado. O StudioLMS não guarda respostas brutas da IA; guarda o que o professor digitou no assistente (tema e material colado) em tabelas próprias, exportadas e apagadas pela API de Privacidade. **Não cole dados pessoais no campo de referência.**
+O StudioLMS gera conteúdo com IA e depende inteiramente da IA que o site já oferece: ele **não traz chave de API nem tem tela de chave**. O tema do professor, o material de referência colado e, na estilização, o texto da página ou rótulo são enviados ao provedor que o site resolveu (o Hub de IA ou o `core_ai` do Moodle), sob os termos e a política de privacidade desse provedor. Nada é enviado a menos que uma geração ou estilização seja iniciada, e um curso com as ferramentas de IA desligadas nunca é enviado. O StudioLMS não guarda respostas brutas da IA; guarda o que o professor digitou no assistente (o tema e, até o curso ficar pronto, o material colado) em tabelas próprias, apagadas depois de 365 dias por padrão e exportadas e apagadas pela API de Privacidade. **Não cole dados pessoais no campo de referência.**
 
 ---
 

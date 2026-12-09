@@ -471,7 +471,10 @@ class generate_course_task extends \core\task\adhoc_task {
         $this->progress->message = get_string('progress_done', 'local_studiolms');
         $this->update();
 
+        // The pasted reference material only feeds the AI while the course is built. A failed run keeps it,
+        // because the teacher can start again from the same outline.
         $outline->status = 'completed';
+        $outline->briefingjson = json_encode(array_diff_key($briefing, ['reference' => true]));
         $outline->timemodified = time();
         $DB->update_record('local_studiolms_outline', $outline);
 

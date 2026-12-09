@@ -11,4 +11,4 @@
 
 Creating content also needs the Moodle capabilities for it (`moodle/course:manageactivities`, and `mod/<type>:addinstance` for each type), and restyling needs the backup and restore capabilities of the activity. StudioLMS never grants more than Moodle itself would.
 
-The settings page (**Site administration > Plugins > Local plugins > StudioLMS**) only explains where the AI comes from. There is no key to enter.
+The settings page (**Site administration > Plugins > Local plugins > StudioLMS**) explains where the AI comes from and sets how many days the generation history is kept (365 by default; 0 keeps it). There is no key to enter.
