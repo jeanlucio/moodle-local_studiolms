@@ -21,6 +21,8 @@
 
 📚 **[Full documentation](https://jeanlucio.github.io/moodle-local_studiolms/)**: the generation wizard, the restyle and its optional polish mode, the AI and the switch for AI tools of the course, the optional integrations, the automated tests, and security details.
 
+🎬 **[Demo video (YouTube)](https://youtu.be/5NQYZA8Lats)** — 3-minute walkthrough of the plugin ([also in Portuguese](https://youtu.be/IKdKLNrX48I)).
+
 ### 📦 Requirements
 
 | Component | Version |
@@ -48,6 +50,8 @@ StudioLMS generates content with AI, and relies entirely on the AI the site alre
 O **StudioLMS** (`local_studiolms`) é um construtor de cursos guiado por IA para o Moodle. De dentro de um curso que já existe, o professor descreve o tema e a IA conduz a montagem: propõe uma estrutura (objetivos, seções e atividades) para o professor revisar e, depois, monta o curso como conteúdo nativo do Moodle: um plano de disciplina, páginas desenhadas com os blocos do StudioLMS, questionários, fóruns, tarefas e glossários (e, opcionalmente, a gamificação do PlayerHUD). Tudo continua editável como em qualquer curso. Ele também pode estilizar em blocos do Studio uma página ou rótulo que você já escreveu, numa cópia oculta, sem reescrever o seu texto.
 
 📚 **[Documentação completa](https://jeanlucio.github.io/moodle-local_studiolms/pt.html)**: o assistente de geração, a estilização e o modo opcional de polir, a IA e o interruptor de ferramentas de IA do curso, as integrações opcionais, os testes automatizados e os detalhes de segurança.
+
+🎬 **[Vídeo demonstrativo (YouTube)](https://youtu.be/IKdKLNrX48I)** — visão geral de 3 minutos do plugin ([também em inglês](https://youtu.be/5NQYZA8Lats)).
 
 ### 📦 Requisitos
 

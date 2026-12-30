@@ -6,7 +6,7 @@
   * **Section:** the AI plans the activities of one existing (or new) section from reference material, you review the plan, and the section is built in the background.
   * **Full course:** outline, review, then generation in the background with live progress.
 * 🧭 **Two modes:** **Standard** (pedagogical structure) and **Gamified** (adds PlayerHUD; offered only when `block_playerhud` is installed and you may add blocks to the course).
-* 🗺️ **A plan that matches the course:** the first page of a generated course (the course plan) is written from the outline you approved: syllabus, objectives, how the course is organised, the sections as steps and a table of the graded activities, with no placeholder left to fill. The AI only adds a sentence for each section.
+* 🗺️ **A plan that matches the course:** the first page of a generated course (the course plan) is written from the outline you approved: syllabus, objectives, how the course is organised, the sections as steps and a table of the graded activities. The AI only adds a sentence for each section.
 * 🎯 **Objectives the course really covers:** the outline asks the AI which objective each section serves, asks again for an objective no section serves and, if it stays unserved, leaves it out.
 * 💡 **Key terms of the page:** the "Key concepts" box of a page lists only the glossary terms that page uses.
 * 📑 **Six kinds of activity, all native Moodle content:**

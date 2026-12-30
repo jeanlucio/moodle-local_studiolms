@@ -6,7 +6,7 @@
   * **Seção:** a IA planeja as atividades de uma seção existente (ou nova) a partir de material de referência, você revisa o plano, e a seção é montada em segundo plano.
   * **Curso completo:** roteiro, revisão e geração em segundo plano com progresso ao vivo.
 * 🧭 **Dois modos:** **Padrão** (estrutura pedagógica) e **Gamificado** (acrescenta o PlayerHUD; só aparece quando o `block_playerhud` está instalado e você pode adicionar blocos ao curso).
-* 🗺️ **Um plano que combina com o curso:** a primeira página de um curso gerado (o plano da disciplina) é escrita a partir da estrutura que você aprovou: ementa, objetivos, como o curso está organizado, as seções como etapas e uma tabela das atividades avaliativas, sem nenhum campo para preencher. A IA só acrescenta uma frase por seção.
+* 🗺️ **Um plano que combina com o curso:** a primeira página de um curso gerado (o plano da disciplina) é escrita a partir da estrutura que você aprovou: ementa, objetivos, como o curso está organizado, as seções como etapas e uma tabela das atividades avaliativas. A IA só acrescenta uma frase por seção.
 * 🎯 **Objetivos que o curso realmente cobre:** a estrutura pergunta à IA qual objetivo cada seção atende, pede de novo um objetivo que nenhuma seção atende e, se continuar sem seção, o deixa de fora.
 * 💡 **Termos-chave da página:** a caixa "Conceitos-chave" de uma página lista só os termos do glossário que aquela página usa.
 * 📑 **Seis tipos de atividade, todos conteúdo nativo do Moodle:**

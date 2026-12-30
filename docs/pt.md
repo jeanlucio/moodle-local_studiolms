@@ -19,6 +19,11 @@ O **StudioLMS** (`local_studiolms`) é um construtor de cursos guiado por IA par
 
 <p class="page-hint">👈 Use o menu lateral para ir direto a qualquer seção desta página.</p>
 
+<div class="video-embed">
+  <iframe src="https://www.youtube-nocookie.com/embed/IKdKLNrX48I" title="StudioLMS Construtor de Cursos — Demonstração do plugin para Moodle (Português)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+<p class="video-caption">🎬 <a href="https://youtu.be/IKdKLNrX48I" target="_blank" rel="noopener">Assistir no YouTube (Português)</a> · <a href="https://youtu.be/5NQYZA8Lats" target="_blank" rel="noopener">Watch in English</a></p>
+
 ---
 
 <span id="screenshots"></span>
