@@ -1,4 +1,4 @@
-# 🔐 Security & Compliance
+# 🔐 Security & Privacy
 
 * **Access is always checked in the course:** `require_login($course)` and `require_capability('local/studiolms:generate', ...)` in the course context, checked again in each web service and again inside the background task, since a permission can be revoked between the click and the cron.
 * **Subordinate to Moodle's own capabilities:** creating content also requires `moodle/course:manageactivities`, `moodle/course:update` (for new sections) and `mod/<type>:addinstance`; restyling requires the backup, restore and add capabilities of the activity. The plugin's capabilities never grant more than those.

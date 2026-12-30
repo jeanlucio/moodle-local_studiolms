@@ -1,4 +1,4 @@
-# 🔐 Segurança e Conformidade
+# 🔐 Segurança e Privacidade
 
 * **O acesso é sempre conferido no curso:** `require_login($course)` e `require_capability('local/studiolms:generate', ...)` no contexto do curso, conferidos de novo em cada serviço web e de novo dentro da tarefa em segundo plano, já que uma permissão pode ser revogada entre o clique e o cron.
 * **Subordinado às capacidades do próprio Moodle:** criar conteúdo também exige `moodle/course:manageactivities`, `moodle/course:update` (para seções novas) e `mod/<tipo>:addinstance`; estilizar exige as capacidades de backup, restauração e adição da atividade. As capacidades do plugin nunca concedem mais que essas.
